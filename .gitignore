@@ -1,0 +1,34 @@
+# ── Python ──────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# ── Environment & rahasia ──────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ── Dependensi JavaScript ──────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# ── Cache, log, dan keluaran lokal ─────────────────────────────
+cache/
+output_figures/
+*.log
+
+# ── Editor & berkas lokal ──────────────────────────────────────
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
+
+# ── Skrip percobaan ────────────────────────────────────────────
+_t.py

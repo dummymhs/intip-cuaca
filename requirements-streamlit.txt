@@ -1,0 +1,6 @@
+# Opsional: hanya diperlukan jika menjalankan prototipe lama `app.py`
+-r requirements.txt
+streamlit>=1.30
+folium>=0.14
+streamlit-folium>=0.15
+plotly>=5.18

@@ -1,0 +1,108 @@
+{
+  "generated_at": "2026-11-09T21:02:56",
+  "dataset": {
+    "rows": 589265,
+    "stations": 173,
+    "start": "2010-01-01",
+    "end": "2020-12-31"
+  },
+  "quality": {
+    "thermal_swapped": 530,
+    "missing_before_interp": {
+      "Tn": 23383,
+      "Tx": 37753,
+      "Tavg": 45105,
+      "RH_avg": 48189,
+      "RR": 125394,
+      "ss": 43927,
+      "ff_avg": 10602
+    }
+  },
+  "main_model": {
+    "targets": {
+      "Tavg": {
+        "mae": 0.57,
+        "r2": 0.8519,
+        "n_test": 117614
+      },
+      "Tx": {
+        "mae": 0.946,
+        "r2": 0.6616,
+        "n_test": 117614
+      },
+      "Tn": {
+        "mae": 0.737,
+        "r2": 0.7942,
+        "n_test": 117614
+      },
+      "RR": {
+        "mae": 7.214,
+        "r2": 0.3455,
+        "n_test": 117614
+      }
+    },
+    "n_test": 117614,
+    "test_start": "2018-12-11",
+    "test_end": "2020-12-31"
+  },
+  "aux_model": {
+    "targets": {
+      "RH_avg": {
+        "mae": 2.65,
+        "r2": 0.7261,
+        "n_test": 117614
+      },
+      "ss": {
+        "mae": 1.656,
+        "r2": 0.5493,
+        "n_test": 117614
+      },
+      "ff_avg": {
+        "mae": 0.488,
+        "r2": 0.6272,
+        "n_test": 117614
+      }
+    },
+    "n_test": 117614
+  },
+  "condition": {
+    "accuracy": 0.6006,
+    "labels": [
+      "Cerah",
+      "Hujan Ringan",
+      "Hujan Lebat",
+      "Panas Terik"
+    ],
+    "confusion_matrix": [
+      [
+        10148,
+        17460,
+        624,
+        1228
+      ],
+      [
+        1125,
+        47941,
+        4971,
+        459
+      ],
+      [
+        0,
+        9319,
+        6545,
+        0
+      ],
+      [
+        2116,
+        9366,
+        311,
+        6001
+      ]
+    ],
+    "rules": {
+      "RR_heavy": 20.0,
+      "RR_light": 0.5,
+      "Tx_hot": 33.0
+    }
+  }
+}
