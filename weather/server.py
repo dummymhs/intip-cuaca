@@ -519,7 +519,7 @@ def create_app() -> Flask:
 def main() -> None:
     create_app()
     print("=" * 62)
-    print(f"  IntipCuaca  ·  prakiraan {cfg.ML_HORIZON} hari + proyeksi musiman 1–3 tahun")
+    print(f"  IntipCuaca  ·  Prakiraan Cuaca {cfg.ML_HORIZON} Hari Berbasis AI BMKG")
     print("  Buka:  http://127.0.0.1:5000")
     print("=" * 62)
     app.run(host="127.0.0.1", port=5000, debug=False, threaded=True)

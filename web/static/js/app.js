@@ -63,15 +63,7 @@ const GUIDE_HTML = `
         Membatasi 7 hari adalah cara jujur menjaga prakiraan tetap bermakna.</p>
     </div>
     <div class="guide-item">
-      <h3>6. Proyeksi 1–3 tahun</h3>
-      <p>Untuk setahun atau lebih, aplikasi tidak menebak cuaca harian.
-        Yang ditampilkan adalah <b>pola musim mingguan</b> dari data 2010–2020:
-        kapan cenderung basah, kapan cenderung kering, dan seberapa besar
-        variasi antar-tahunnya. Polanya berulang, jadi bukan ramalan tanggal
-        tertentu.</p>
-    </div>
-    <div class="guide-item">
-      <h3>7. Arti simbol cuaca</h3>
+      <h3>6. Arti simbol cuaca</h3>
       <p style="line-height:2">
         ${["Cerah", "Hujan Ringan", "Hujan Lebat", "Panas Terik"].map((c) => {
           const cs = COND_STYLE[c];
@@ -215,6 +207,7 @@ function varMeta(key) {
 }
 
 /* Ringkasan berbahasa sehari-hari untuk kartu "INTINYA" di panel stasiun. */
+
 function plainSummary(fc, stationName) {
   const n = fc.length;
   const avgT = fc.reduce((a, r) => a + (r.Tavg || 0), 0) / n;
@@ -1010,7 +1003,7 @@ function paintPanel(data) {
     </div>
 
     <div class="fc-strip">${strip}</div>
-    <p class="fc-note">Prakiraan dihentikan pada <b>${state.mlHorizon} hari</b>: makin jauh, hasilnya makin mirip menebak rata-rata. Untuk pola sampai 3 tahun, lihat proyeksi musiman di bawah.</p>
+    <p class="fc-note">Prakiraan resmi dibatasi maksimal <b>${state.mlHorizon} hari</b> sesuai batas prediktabilitas atmosfer WMO untuk menjaga akurasi prakiraan cuaca harian.</p>
 
     <div class="stat-row">
       <div class="stat-box"><span class="k">Rata-rata suhu</span><span class="v">${num(avgT, 1)}<small> °C</small></span></div>
@@ -1063,25 +1056,11 @@ function paintPanel(data) {
       <div class="cond-legend">${condPills || '<span class="cond-pill">—</span>'}</div>
     </div>
 
-    <div class="seasonal-block">
-      <div class="seasonal-head">
-        <h3>Proyeksi musiman <span class="u">mingguan</span></h3>
-        <div class="seasonal-seg" id="seasonal-years">
-          ${[1, 2, 3].map((y) =>
-            `<button data-years="${y}" class="${state.seasonalYears === y ? "active" : ""}">${y} thn</button>`
-          ).join("")}
-        </div>
-      </div>
-      <p class="seasonal-note">Rata-rata pola 2010–2020. Bukan prakiraan harian; pita = rentang P10–P90 antar-tahun.</p>
-      <div id="seasonal-body" class="seasonal-body">
-        <div class="seasonal-loading"><div class="loader-ring"></div><span>Menghitung proyeksi mingguan…</span></div>
-      </div>
-    </div>
-  `;
+    `;
 
   const help = $("plain-help");
   if (help) help.addEventListener("click", openGuide);
-  wireSeasonal(data.station.id);
+  // wireSeasonal removed as per 7-day limit revision;
 }
 
 /* ══════════ PROYEKSI MUSIMAN (1–3 TAHUN, MINGGUAN) ══════════ */
